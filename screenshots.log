@@ -1,0 +1,343 @@
+Simulator: C7E47F48-6A76-4B9F-AC71-6B8190967A94
+Monitoring boot status for iPhone 17 Pro Max (C7E47F48-6A76-4B9F-AC71-6B8190967A94).
+[2026-11-27 11:40:36 +0000] Status=2, isTerminal=NO, Elapsed=00:49.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:37 seconds
+
+[2026-11-27 11:40:37 +0000] Status=2, isTerminal=NO, Elapsed=00:50.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:38 seconds
+
+[2026-11-27 11:40:38 +0000] Status=2, isTerminal=NO, Elapsed=00:51.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:39 seconds
+
+[2026-11-27 11:40:39 +0000] Status=2, isTerminal=NO, Elapsed=00:52.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:40 seconds
+
+[2026-11-27 11:40:42 +0000] Status=2, isTerminal=NO, Elapsed=00:55.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:41 seconds
+
+[2026-11-27 11:40:42 +0000] Status=2, isTerminal=NO, Elapsed=00:55.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:43 seconds
+
+[2026-11-27 11:40:42 +0000] Status=2, isTerminal=NO, Elapsed=00:56.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:43 seconds
+
+[2026-11-27 11:40:43 +0000] Status=2, isTerminal=NO, Elapsed=00:56.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:44 seconds
+
+[2026-11-27 11:40:48 +0000] Status=2, isTerminal=NO, Elapsed=01:01.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:45 seconds
+
+[2026-11-27 11:40:51 +0000] Status=2, isTerminal=NO, Elapsed=01:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.VideosMigrator (TVMigrator.migrator)
+		Migration Elapsed:00:49 seconds
+
+[2026-11-27 11:40:52 +0000] Status=4, isTerminal=NO, Elapsed=01:05.
+	Waiting on System App
+
+[2026-11-27 11:40:53 +0000] Status=4, isTerminal=NO, Elapsed=01:06.
+	Waiting on System App
+
+[2026-11-27 11:40:53 +0000] Status=4, isTerminal=NO, Elapsed=01:06.
+	Waiting on System App
+
+[2026-11-27 11:40:54 +0000] Status=4, isTerminal=NO, Elapsed=01:07.
+	Waiting on System App
+
+[2026-11-27 11:40:55 +0000] Status=4, isTerminal=NO, Elapsed=01:08.
+	Waiting on System App
+
+[2026-11-27 11:40:56 +0000] Status=4, isTerminal=NO, Elapsed=01:10.
+	Waiting on System App
+
+[2026-11-27 11:40:57 +0000] Status=4, isTerminal=NO, Elapsed=01:10.
+	Waiting on System App
+
+[2026-11-27 11:40:58 +0000] Status=4, isTerminal=NO, Elapsed=01:12.
+	Waiting on System App
+
+[2026-11-27 11:41:00 +0000] Status=4, isTerminal=NO, Elapsed=01:13.
+	Waiting on System App
+
+[2026-11-27 11:41:04 +0000] Status=4, isTerminal=NO, Elapsed=01:17.
+	Waiting on System App
+
+[2026-11-27 11:41:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:22.
+	Finished
+
+com.sprind.app: 11933
+com.sprind.app: 12367
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-top.png
+com.sprind.app: 13568
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-theme.png
+com.sprind.app: 14266
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-offline.png
+com.sprind.app: 15110
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-buttons.png
+com.sprind.app: 16713
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-delete.png
+com.sprind.app: 17800
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/theme-paper.png
+com.sprind.app: 18817
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/theme-obsidian.png
+com.sprind.app: 20464
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/tap-1-paper.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/tap-2-mono.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/tap-3-original.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/tap-4-mono.png
+--- the app's theme log ---
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-11-27 11:46:17.732 Df App[17800:e299] (Foundation) [theme] apply paper (on original|true, switching no)
+2026-11-27 11:46:17.733 Df App[17800:e299] (Foundation) [theme] 11532 page moved to paper
+2026-11-27 11:46:17.733 Df App[17800:e299] (Foundation) [theme] become paper request 1 behind curtain no
+2026-11-27 11:46:42.619 Df App[18817:eddb] (Foundation) [theme] apply obsidian (on original|true, switching no)
+2026-11-27 11:46:42.619 Df App[18817:eddb] (Foundation) [theme] 11528 page moved to obsidian
+2026-11-27 11:46:42.619 Df App[18817:eddb] (Foundation) [theme] become obsidian request 1 behind curtain no
+2026-11-27 11:46:46.094 Df App[18817:eddb] (Foundation) [theme] glass made: yes
+2026-11-27 11:46:46.095 Df App[18817:eddb] (Foundation) [theme] 15003 glass made
+2026-11-27 11:47:15.548 Df App[20464:feb2] (Foundation) [theme] 0 tapped paper
+2026-11-27 11:47:15.562 Df App[20464:feb2] (Foundation) [theme] become paper request 1 behind curtain yes
+2026-11-27 11:47:17.132 Df App[20464:feb2] (Foundation) [theme] 1583 shown, still waiting on glass+page
+2026-11-27 11:47:20.731 Df App[20464:feb2] (Foundation) [theme] 0 tapped mono
+2026-11-27 11:47:20.745 Df App[20464:feb2] (Foundation) [theme] become mono request 2 behind curtain yes
+2026-11-27 11:47:26.275 Df App[20464:feb2] (Foundation) [theme] 5544 shown, still waiting on glass+page
+2026-11-27 11:47:26.284 Df App[20464:feb2] (Foundation) [theme] 0 tapped original
+2026-11-27 11:47:26.302 Df App[20464:feb2] (Foundation) [theme] become original request 3 behind curtain yes
+2026-11-27 11:47:27.782 Df App[20464:feb2] (Foundation) [theme] glass made: yes
+2026-11-27 11:47:27.873 Df App[20464:feb2] (Foundation) [theme] 1588 shown, still waiting on glass+page
+2026-11-27 11:47:29.004 Df App[20464:feb2] (Foundation) [theme] glass made: yes
+2026-11-27 11:47:29.470 Df App[20464:feb2] (Foundation) [theme] glass made: yes
+2026-11-27 11:47:29.470 Df App[20464:feb2] (Foundation) [theme] 3185 glass made
+2026-11-27 11:47:30.534 Df App[20464:feb2] (Foundation) [theme] 0 tapped mono
+2026-11-27 11:47:30.567 Df App[20464:feb2] (Foundation) [theme] become mono request 4 behind curtain yes
+2026-11-27 11:47:31.809 Df App[20464:feb2] (Foundation) [theme] glass made: yes
+2026-11-27 11:47:31.810 Df App[20464:feb2] (Foundation) [theme] 1275 glass made
+2026-11-27 11:47:32.134 Df App[20464:feb2] (Foundation) [theme] 1600 shown, still waiting on page
+2026-11-27 11:47:55.708 Df log[23169:0] [com.apple.log:] log run noninteractively, parent: 9095 (launchd_sim), args: 'log' 'show' '--style' 'compact' '--last' '3m' '--predicate' 'eventMessage CONTAINS "[theme]"'
+--- crash reports ---
+none
+com.sprind.app: 23324
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/account-omniglot.png
+com.sprind.app: 24201
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/morph-open.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/morph-closed.png
+com.sprind.app: 25500
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/island-open.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/island-end.png
+com.sprind.app: 26883
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/island-message-open.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/island-message-end.png
+com.sprind.app: 27869
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/borders-a.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2E06A061-C22F-420C-9F9D-C8721E00A3D5 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/vocabworld/vocabworld/shots/borders-b.png
+total 546560
+drwxr-xr-x  151 runner  staff     4832 Nov 27 11:49 .
+drwxr-xr-x  116 runner  staff     3712 Nov 27 11:43 ..
+-rw-r--r--@   1 runner  staff  3263225 Nov 27 11:45 account-buttons.png
+-rw-r--r--@   1 runner  staff  2865575 Nov 27 11:45 account-delete.png
+-rw-r--r--@   1 runner  staff  2787914 Nov 27 11:44 account-offline.png
+-rw-r--r--@   1 runner  staff  2952512 Nov 27 11:48 account-omniglot.png
+-rw-r--r--@   1 runner  staff  2734872 Nov 27 11:44 account-theme.png
+-rw-r--r--@   1 runner  staff  2865621 Nov 27 11:43 account-top.png
+-rw-r--r--@   1 runner  staff  1730311 Nov 27 11:49 borders-a.png
+-rw-r--r--@   1 runner  staff  1722819 Nov 27 11:49 borders-b.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:49 island-end.png
+-rw-r--r--    1 runner  staff  1931969 Nov 27 11:49 island-frame-00.png
+-rw-r--r--    1 runner  staff  1931969 Nov 27 11:49 island-frame-01.png
+-rw-r--r--    1 runner  staff  1931969 Nov 27 11:49 island-frame-02.png
+-rw-r--r--    1 runner  staff  1833379 Nov 27 11:49 island-frame-03.png
+-rw-r--r--    1 runner  staff  1828159 Nov 27 11:49 island-frame-04.png
+-rw-r--r--    1 runner  staff  1829550 Nov 27 11:49 island-frame-05.png
+-rw-r--r--    1 runner  staff  1829540 Nov 27 11:49 island-frame-06.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-07.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-08.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-09.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-10.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-11.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-12.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-13.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-14.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-15.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-16.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-17.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-18.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-19.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-20.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-21.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-22.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-23.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-24.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-25.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-26.png
+-rw-r--r--    1 runner  staff  1829536 Nov 27 11:49 island-frame-27.png
+-rw-r--r--    1 runner  staff  1846615 Nov 27 11:49 island-frame-28.png
+-rw-r--r--    1 runner  staff  1927005 Nov 27 11:49 island-frame-29.png
+-rw-r--r--    1 runner  staff  1931923 Nov 27 11:49 island-frame-30.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-31.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-32.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-33.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-34.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-35.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-36.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-37.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-38.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-39.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-40.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-41.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-42.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-43.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-44.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-45.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-46.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-47.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-48.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-49.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-frame-50.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:49 island-message-end.png
+-rw-r--r--    1 runner  staff  1929705 Nov 27 11:49 island-message-frame-00.png
+-rw-r--r--    1 runner  staff  1857076 Nov 27 11:49 island-message-frame-01.png
+-rw-r--r--    1 runner  staff  1815378 Nov 27 11:49 island-message-frame-02.png
+-rw-r--r--    1 runner  staff  1815394 Nov 27 11:49 island-message-frame-03.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-04.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-05.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-06.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-07.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-08.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-09.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-10.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-11.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-12.png
+-rw-r--r--    1 runner  staff  1815458 Nov 27 11:49 island-message-frame-13.png
+-rw-r--r--    1 runner  staff  1827597 Nov 27 11:49 island-message-frame-14.png
+-rw-r--r--    1 runner  staff  1892235 Nov 27 11:49 island-message-frame-15.png
+-rw-r--r--    1 runner  staff  1930015 Nov 27 11:49 island-message-frame-16.png
+-rw-r--r--    1 runner  staff  1931876 Nov 27 11:49 island-message-frame-17.png
+-rw-r--r--    1 runner  staff  1931969 Nov 27 11:49 island-message-frame-18.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-19.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-20.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-21.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-22.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-23.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-24.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-25.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-26.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-27.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-28.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-29.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-30.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-31.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-32.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-33.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-34.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:49 island-message-frame-35.png
+-rw-r--r--@   1 runner  staff  2761735 Nov 27 11:49 island-message-open.png
+-rw-r--r--@   1 runner  staff  2786779 Nov 27 11:48 island-open.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:48 morph-closed.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-00.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-01.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-02.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-03.png
+-rw-r--r--    1 runner  staff  1940918 Nov 27 11:48 morph-frame-04.png
+-rw-r--r--    1 runner  staff  1940918 Nov 27 11:48 morph-frame-05.png
+-rw-r--r--    1 runner  staff   850792 Nov 27 11:48 morph-frame-06.png
+-rw-r--r--    1 runner  staff  1039990 Nov 27 11:48 morph-frame-07.png
+-rw-r--r--    1 runner  staff  1039990 Nov 27 11:48 morph-frame-08.png
+-rw-r--r--    1 runner  staff  1051545 Nov 27 11:48 morph-frame-09.png
+-rw-r--r--    1 runner  staff   668866 Nov 27 11:48 morph-frame-10.png
+-rw-r--r--    1 runner  staff   668866 Nov 27 11:48 morph-frame-11.png
+-rw-r--r--    1 runner  staff   668866 Nov 27 11:48 morph-frame-12.png
+-rw-r--r--    1 runner  staff   668866 Nov 27 11:48 morph-frame-13.png
+-rw-r--r--    1 runner  staff   669763 Nov 27 11:48 morph-frame-14.png
+-rw-r--r--    1 runner  staff   669763 Nov 27 11:48 morph-frame-15.png
+-rw-r--r--    1 runner  staff  1702854 Nov 27 11:48 morph-frame-16.png
+-rw-r--r--    1 runner  staff  1924804 Nov 27 11:48 morph-frame-17.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-18.png
+-rw-r--r--    1 runner  staff  1940902 Nov 27 11:48 morph-frame-19.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:48 morph-open.png
+-rw-r--r--    1 runner  staff  1941791 Nov 27 11:44 open-frame-00.png
+-rw-r--r--    1 runner  staff  1941791 Nov 27 11:44 open-frame-01.png
+-rw-r--r--    1 runner  staff  1922190 Nov 27 11:44 open-frame-02.png
+-rw-r--r--    1 runner  staff  1798542 Nov 27 11:44 open-frame-03.png
+-rw-r--r--    1 runner  staff  1798542 Nov 27 11:44 open-frame-04.png
+-rw-r--r--    1 runner  staff  1680718 Nov 27 11:44 open-frame-05.png
+-rw-r--r--    1 runner  staff  1680718 Nov 27 11:44 open-frame-06.png
+-rw-r--r--    1 runner  staff  1580346 Nov 27 11:44 open-frame-07.png
+-rw-r--r--    1 runner  staff  1580355 Nov 27 11:44 open-frame-08.png
+-rw-r--r--    1 runner  staff  1580479 Nov 27 11:44 open-frame-09.png
+-rw-r--r--    1 runner  staff  1581475 Nov 27 11:44 open-frame-10.png
+-rw-r--r--    1 runner  staff  1583344 Nov 27 11:44 open-frame-11.png
+-rw-r--r--    1 runner  staff  1582773 Nov 27 11:44 open-frame-12.png
+-rw-r--r--    1 runner  staff  1580761 Nov 27 11:44 open-frame-13.png
+-rw-r--r--    1 runner  staff  1580504 Nov 27 11:44 open-frame-14.png
+-rw-r--r--    1 runner  staff  1580478 Nov 27 11:44 open-frame-15.png
+-rw-r--r--    1 runner  staff  1580499 Nov 27 11:44 open-frame-16.png
+-rw-r--r--    1 runner  staff  1580499 Nov 27 11:44 open-frame-17.png
+-rw-r--r--    1 runner  staff  1580766 Nov 27 11:44 open-frame-18.png
+-rw-r--r--    1 runner  staff  1580685 Nov 27 11:44 open-frame-19.png
+-rw-r--r--    1 runner  staff   664965 Nov 27 11:44 open-glass-page.png
+-rw-r--r--    1 runner  staff   134750 Nov 27 11:44 open-glass-sheet.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:47 tap-1-paper.png
+-rw-r--r--@   1 runner  staff  1841601 Nov 27 11:47 tap-2-mono.png
+-rw-r--r--@   1 runner  staff  1841601 Nov 27 11:47 tap-3-original.png
+-rw-r--r--@   1 runner  staff  1841601 Nov 27 11:47 tap-4-mono.png
+-rw-r--r--@   1 runner  staff  2609241 Nov 27 11:46 theme-obsidian.png
+-rw-r--r--@   1 runner  staff  3265098 Nov 27 11:46 theme-paper.png
