@@ -19,6 +19,9 @@ import { awardWordXp, awardXp, holdCelebrations, setLevelUser } from "@/lib/leve
 import { useNotifications } from "@/hooks/use-notifications"
 import { NotificationPromptModal } from "@/components/notifications/notification-prompt-modal"
 import { CoachMarkOverlay, type CoachMarkStep } from "@/components/tutorial/coach-mark-overlay"
+import { PacePicker } from "@/components/tutorial/pace-picker"
+import { AllSetToast } from "@/components/tutorial/all-set-toast"
+import { PACES, PACE_PRESETS, paceOf, type Pace, type SavedPace } from "@/lib/pace"
 import { ThemeTool, type ThemeToolScreen } from "@/components/theme/theme-tool"
 import { isPreviewing, keepPreview, previewTheme, revertPreview, type ThemeId } from "@/lib/themes"
 import { haptic } from "@/lib/haptics"
@@ -71,11 +74,6 @@ function getTutorialSteps(t: TFn): CoachMarkStep[] {
   ]
 }
 
-// The last scene of onboarding, after the theme tool: nothing to point at,
-// just the guide cheering them on.
-function getAllSetSteps(t: TFn): CoachMarkStep[] {
-  return [{ selector: '', title: t('tutorial.ready.title'), body: t('tutorial.ready.body'), guide: 'cheer' }]
-}
 
 function getLearningTutorialSteps(t: TFn): CoachMarkStep[] {
   return [
@@ -785,7 +783,6 @@ export function LanguageSelector() {
   const { t, tPlural, tMarkup, setUiLanguage } = useT()
   const tutorialSteps = useMemo(() => getTutorialSteps(t), [t])
   const learningTutorialSteps = useMemo(() => getLearningTutorialSteps(t), [t])
-  const allSetSteps = useMemo(() => getAllSetSteps(t), [t])
 
   // Custom sign out handler that resets to first page
   const handleSignOut = async () => {
@@ -833,6 +830,8 @@ export function LanguageSelector() {
   const [notifPromptVariant, setNotifPromptVariant] = useState<'enable' | 'settings'>('settings')
   const [showTutorial, setShowTutorial] = useState(false)
   const [showLearningTutorial, setShowLearningTutorial] = useState(false)
+  // End of the first run, after the theme tool: Speedrun or take it slow
+  const [showPacePicker, setShowPacePicker] = useState(false)
   // The theme tool: the screen it shows the app on, the one it opened on, and
   // whether it is the onboarding one (with the guide, ending in "all set").
   const [themeTool, setThemeTool] = useState<{ screen: ThemeToolScreen; from: ThemeToolScreen; guide: boolean } | null>(null)
@@ -952,8 +951,10 @@ export function LanguageSelector() {
     showPlayCount: true, // Briefly show how many times the word has been played
     rewindEnabled: false, // Loop back to start word after N words
     rewindAfterWords: 5, // Number of words before rewinding
+    // The learning pace chosen on first run (lib/pace.ts); unset until asked
+    pace: undefined as SavedPace | undefined,
   }
-  
+
   const [settings, setSettings] = useState(defaultSettings)
 
   // Load user settings from database
@@ -5203,21 +5204,27 @@ export function LanguageSelector() {
     if (!showSettings) endSettingsMorph()
   }, [showSettings])
 
-  const updateSetting = async (key: string, value: any) => {
-    
+  const updateSetting = async (key: string, value: any) => updateSettings({ [key]: value })
+
+  // A learning pace sets several settings at once, saved together. It leaves
+  // pronunciation speed alone (lib/pace.ts).
+  const applyPace = (pace: Pace) => updateSettings({ ...PACE_PRESETS[pace], pace })
+
+  const updateSettings = async (patch: Record<string, any>) => {
+
     // If phonetics toggle is turned on and we have vocabulary, fetch phonetics
-    if (key === 'showPhonetics' && value === true && vocabulary.length > 0) {
+    if (patch.showPhonetics === true && !settings.showPhonetics && vocabulary.length > 0) {
       fetchPhonetics(vocabulary, targetLanguageCode, nativeLanguageCode)
     }
-    
+
     // Don't save if settings haven't loaded yet (prevents saving defaults)
     if (!settingsLoadedRef.current && user?.id) {
-      setSettings((prev) => ({ ...prev, [key]: value }))
+      setSettings((prev) => ({ ...prev, ...patch }))
       return
     }
-    
+
     setSettings((prev) => {
-      const newSettings = { ...prev, [key]: value }
+      const newSettings = { ...prev, ...patch }
       
       // Save immediately to database
       if (user?.id) {
@@ -5268,6 +5275,16 @@ export function LanguageSelector() {
     }
   }
 
+  // Dev server only: ?tour=1 plays the whole first run again on a signed-in
+  // account (pace question, topic tour, lesson tour, theme tool, all set).
+  const replayPaceRef = useRef(false)
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return
+    if (!new URLSearchParams(window.location.search).has('tour')) return
+    replayPaceRef.current = true
+    for (const key of ['vw_tutorial_shown', 'vw_learning_tutorial_shown', 'vw_theme_intro_shown', 'vw_tour_skipped']) localStorage.removeItem(key)
+  }, [])
+
   // First-time tutorial: fires first when the user lands on the confirmation page.
   useEffect(() => {
     if (
@@ -5280,6 +5297,37 @@ export function LanguageSelector() {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage, user])
+
+  // Skipping either tour means they'd rather find things themselves: no pace
+  // question at the end, it's in settings (Learning style) for them.
+  const markTourSkipped = () => {
+    localStorage.setItem('vw_tour_skipped', 'true')
+    replayPaceRef.current = false
+  }
+
+  // The end of onboarding, after the theme tool: the pace question, for
+  // someone never asked it (on any device: settings.pace is saved with their
+  // settings) who didn't skip a tour, then "all set".
+  const finishOnboarding = () => {
+    const skipped = !!localStorage.getItem('vw_tour_skipped')
+    if ((!settings.pace && !skipped) || replayPaceRef.current) setShowPacePicker(true)
+    else setShowAllSet(true)
+  }
+
+  const handlePacePick = (pace: Pace) => {
+    replayPaceRef.current = false
+    applyPace(pace)
+    setShowPacePicker(false)
+    setTimeout(() => setShowAllSet(true), 300)
+  }
+
+  // Skipping keeps the settings as they are, and isn't asked again.
+  const handlePaceSkip = () => {
+    replayPaceRef.current = false
+    updateSettings({ pace: 'custom' })
+    setShowPacePicker(false)
+    setTimeout(() => setShowAllSet(true), 300)
+  }
 
   // Notification setup: fires when the user returns to the main menu (topics page)
   // AFTER playing at least 10 words — never interrupts an active study session.
@@ -5330,7 +5378,8 @@ export function LanguageSelector() {
   }, [currentPage, selectedTopic, vocabulary.length])
 
   // The end of the first lesson's tutorial, finished or skipped, leads into
-  // the theme tool, once, and from there into the "all set" scene.
+  // the theme tool, once, and from there into the pace question and the
+  // "all set" scene (finishOnboarding).
   const handleLearningTutorialDone = () => {
     setShowLearningTutorial(false)
     localStorage.setItem('vw_learning_tutorial_shown', 'true')
@@ -5338,7 +5387,7 @@ export function LanguageSelector() {
       localStorage.setItem('vw_theme_intro_shown', 'true')
       setTimeout(() => openThemeTool(true), 400)
     } else {
-      setTimeout(() => setShowAllSet(true), 400)
+      setTimeout(finishOnboarding, 400)
     }
   }
 
@@ -5380,14 +5429,14 @@ export function LanguageSelector() {
       allSetAfterPaywallRef.current = onboarding
       setShowPaywall(true)
     } else if (onboarding) {
-      setShowAllSet(true)
+      finishOnboarding()
     }
   }
 
   const afterPaywall = () => {
     if (!allSetAfterPaywallRef.current) return
     allSetAfterPaywallRef.current = false
-    setTimeout(() => setShowAllSet(true), 400)
+    setTimeout(finishOnboarding, 400)
   }
 
 
@@ -6006,6 +6055,36 @@ export function LanguageSelector() {
             </div>
 
             <div className="space-y-6 sm:space-y-8">
+              {/* Learning pace: sets the settings below in one go (not the speed).
+                  Lit when they match a preset; changing any of them by hand
+                  leaves neither lit. */}
+              <div>
+                <h3 className="text-lg sm:text-xl font-medium text-white mb-3 sm:mb-4">{t('pace.settings.title')}</h3>
+                <div className="flex gap-2 sm:gap-3">
+                  {PACES.map((pace) => {
+                    const on = paceOf(settings) === pace
+                    return (
+                      <button
+                        key={pace}
+                        aria-pressed={on}
+                        onClick={() => {
+                          haptic.select()
+                          applyPace(pace)
+                        }}
+                        className={`flex-1 min-w-0 flex items-center justify-center gap-2 px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl text-sm sm:text-base transition-all duration-300 ${
+                          on
+                            ? "bg-white/20 border border-white/30 text-white"
+                            : "bg-black/20 border border-white/10 text-white/70 hover:bg-black/30"
+                        }`}
+                      >
+                        <Icon icon={pace === 'speedrun' ? 'solar:bolt-bold' : 'solar:tea-cup-bold'} width="18" height="18" className="flex-shrink-0" />
+                        <span className="min-w-0 leading-tight text-center">{t(pace === 'speedrun' ? 'pace.speedrun.title' : 'pace.slow.title')}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
               {/* Playback Options */}
               <div>
                 <h3 className="text-lg sm:text-xl font-medium text-white mb-3 sm:mb-4">{t('settings.title')}</h3>
@@ -6479,12 +6558,19 @@ export function LanguageSelector() {
         onDismiss={handleNotifPromptDismiss}
       />
 
+      {/* First run, before the tour: how they want to learn */}
+      <PacePicker
+        open={showPacePicker}
+        onPick={handlePacePick}
+        onSkip={handlePaceSkip}
+      />
+
       {/* First-time coach-mark tutorial (home / topic grid) */}
       <CoachMarkOverlay
         open={showTutorial}
         steps={tutorialSteps}
         onComplete={handleTutorialDone}
-        onSkip={handleTutorialDone}
+        onSkip={() => { markTourSkipped(); handleTutorialDone() }}
       />
 
       {/* After the first lesson's tutorial, or from Manage Account: themes
@@ -6500,20 +6586,15 @@ export function LanguageSelector() {
         guide={themeTool?.guide}
       />
 
-      {/* Last onboarding scene, after the theme tool */}
-      <CoachMarkOverlay
-        open={showAllSet}
-        steps={allSetSteps}
-        onComplete={() => setShowAllSet(false)}
-        onSkip={() => setShowAllSet(false)}
-      />
+      {/* Last word of onboarding: a notification that goes by itself */}
+      <AllSetToast open={showAllSet} onDone={() => setShowAllSet(false)} />
 
       {/* First-time coach-mark tutorial (inside a topic) */}
       <CoachMarkOverlay
         open={showLearningTutorial}
         steps={learningTutorialSteps}
         onComplete={handleLearningTutorialDone}
-        onSkip={handleLearningTutorialDone}
+        onSkip={() => { markTourSkipped(); handleLearningTutorialDone() }}
       />
 
       {/* Paywall Modal */}

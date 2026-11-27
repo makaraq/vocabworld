@@ -46,7 +46,14 @@ export const en = {
   'tutorial.learning.3.title': 'Your settings',
   'tutorial.learning.3.body': 'Speed, auto-play and more.',
   'tutorial.ready.title': "You're all set!",
-  'tutorial.ready.body': "You know what to do. Go show those words who's boss.",
+
+  // ---------- Pace picker (first run) + learning style in settings ----------
+  'pace.title': 'Pick your pace',
+  'pace.speedrun.title': 'Speedrun',
+  'pace.speedrun.desc': 'No pauses, one language',
+  'pace.slow.title': "I'll take it slow",
+  'pace.slow.desc': 'More time, both languages',
+  'pace.settings.title': 'Learning style',
 
   // ---------- Example sentences modal ----------
   'sentences.loading': 'Loading examples...',

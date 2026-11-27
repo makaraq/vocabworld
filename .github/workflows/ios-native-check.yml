@@ -180,6 +180,14 @@ jobs:
           shoot island-end
           for frame in "$DATA"/Documents/island/*.png; do cp "$frame" "shots/island-$(basename "$frame")"; done
 
+          # The "all set" message at the end of onboarding, out of the island
+          run -SprindIslandMessageDemo
+          sleep 10.2
+          xcrun simctl io "$DEVICE" screenshot --mask=black shots/island-message-open.png >/dev/null || shoot island-message-open
+          sleep 4
+          shoot island-message-end
+          for frame in "$DATA"/Documents/island-message/*.png; do cp "$frame" "shots/island-message-$(basename "$frame")"; done
+
           # Every border, twice a moment apart: they should have moved
           run -SprindBorderGallery
           sleep 5

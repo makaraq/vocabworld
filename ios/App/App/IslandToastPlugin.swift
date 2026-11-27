@@ -10,6 +10,9 @@ import UIKit
 /// into it. (A real
 /// Live Activity can't: iOS keeps an app's own activity out of the island
 /// while the app is open.) Phones without an island keep the web pop-up.
+/// `showMessage` puts a one-line message in the same pill instead (a tick and
+/// a title, "You're all set!" at the end of onboarding,
+/// components/tutorial/all-set-toast.tsx).
 /// Registered in ViewController.capacitorDidLoad.
 @objc(IslandToastPlugin)
 public class IslandToastPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -18,6 +21,7 @@ public class IslandToastPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "supported", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "show", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showMessage", returnType: CAPPluginReturnPromise),
     ]
 
     private var window: UIWindow?
@@ -39,6 +43,14 @@ public class IslandToastPlugin: CAPPlugin, CAPBridgedPlugin {
             color: call.getString("color") ?? "#ffffff",
             accent: call.getString("accent") ?? "#94a3b8"
         )
+        DispatchQueue.main.async {
+            let shown = self.present(toast)
+            call.resolve(["shown": shown])
+        }
+    }
+
+    @objc func showMessage(_ call: CAPPluginCall) {
+        let toast = IslandToast.message(call.getString("title") ?? "")
         DispatchQueue.main.async {
             let shown = self.present(toast)
             call.resolve(["shown": shown])
@@ -94,16 +106,23 @@ public class IslandToastPlugin: CAPPlugin, CAPBridgedPlugin {
 
     #if DEBUG
     /// For the CI check: -SprindIslandDemo shows a pop-up and records the
-    /// screen every 40 ms into Documents/island.
+    /// screen every 40 ms into Documents/island; -SprindIslandMessageDemo
+    /// does the same with the "all set" message, into Documents/island-message.
     func runDemoIfAsked() {
-        guard ProcessInfo.processInfo.arguments.contains("-SprindIslandDemo") else { return }
+        let arguments = ProcessInfo.processInfo.arguments
+        let messageDemo = arguments.contains("-SprindIslandMessageDemo")
+        guard arguments.contains("-SprindIslandDemo") || messageDemo else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 9) {
             guard let window = self.bridge?.viewController?.view.window,
                   let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-            let folder = documents.appendingPathComponent("island")
+            let folder = documents.appendingPathComponent(messageDemo ? "island-message" : "island")
             try? FileManager.default.removeItem(at: folder)
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            self.present(IslandToast(level: 57, xp: 340, percent: "50%", message: "Small steps, big progress.", progress: 0.5, color: "#f0abfc", accent: "#22d3ee"))
+            if messageDemo {
+                self.present(IslandToast.message("You're all set!"))
+            } else {
+                self.present(IslandToast(level: 57, xp: 340, percent: "50%", message: "Small steps, big progress.", progress: 0.5, color: "#f0abfc", accent: "#22d3ee"))
+            }
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
             var count = 0
@@ -134,6 +153,15 @@ struct IslandToast: Equatable {
     let progress: Double
     let color: String
     let accent: String
+    /// Set for a message pop-up (a tick and this line under the camera), in
+    /// place of the level and XP.
+    var title: String = ""
+
+    var isMessage: Bool { !title.isEmpty }
+
+    static func message(_ title: String) -> IslandToast {
+        IslandToast(level: 0, xp: 0, percent: "", message: "", progress: 0, color: "#ffffff", accent: "#ffffff", title: title)
+    }
 }
 
 final class IslandToastModel: ObservableObject {
@@ -177,7 +205,8 @@ final class IslandToastModel: ObservableObject {
         collapse?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.shrink() }
         collapse = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4.5, execute: work)
+        // A message is one line to read, so it goes sooner.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (toast.isMessage ? 3 : 4.5), execute: work)
     }
 
     private func shrink() {
@@ -208,35 +237,70 @@ struct IslandToastView: View {
             let cheerTop = island.maxY + 1
             let cheer = CGRect(x: left.maxX + 6, y: cheerTop,
                                width: right.minX - 6 - (left.maxX + 6), height: wide.maxY - 8 - cheerTop)
+            // A message has the whole width under the camera.
+            let line = CGRect(x: wide.minX + 18, y: cheerTop, width: wide.width - 36, height: wide.maxY - 8 - cheerTop)
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: model.open ? 36 : pill.height / 2, style: .continuous)
                     .fill(Color.black)
                     .frame(width: pill.width, height: pill.height)
                     .offset(x: pill.minX, y: pill.minY)
-                leftContents
-                    .frame(width: left.width, height: left.height, alignment: .leading)
-                    .scaleEffect(model.contentsShown ? 1 : 0.7, anchor: .trailing)
-                    .offset(x: left.minX, y: left.minY)
-                    .opacity(model.contentsShown ? 1 : 0)
-                    .blur(radius: model.contentsShown ? 0 : 4)
-                rightContents
-                    .frame(width: right.width, height: right.height, alignment: .trailing)
-                    .scaleEffect(model.contentsShown ? 1 : 0.7, anchor: .leading)
-                    .offset(x: right.minX, y: right.minY)
-                    .opacity(model.contentsShown ? 1 : 0)
-                    .blur(radius: model.contentsShown ? 0 : 4)
-                cheerContents
-                    .frame(width: cheer.width, height: cheer.height, alignment: .center)
-                    .scaleEffect(model.contentsShown ? 1 : 0.8, anchor: .top)
-                    .offset(x: cheer.minX, y: cheer.minY)
-                    .opacity(model.contentsShown ? 1 : 0)
-                    .blur(radius: model.contentsShown ? 0 : 4)
+                if model.toast.isMessage {
+                    messageContents
+                        .frame(width: line.width, height: line.height, alignment: .center)
+                        .scaleEffect(model.contentsShown ? 1 : 0.8, anchor: .top)
+                        .offset(x: line.minX, y: line.minY)
+                        .opacity(model.contentsShown ? 1 : 0)
+                        .blur(radius: model.contentsShown ? 0 : 4)
+                } else {
+                    xpContents(left: left, right: right, cheer: cheer)
+                }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
         }
         .ignoresSafeArea()
         .onAppear {
             DispatchQueue.main.async { model.start() }
+        }
+    }
+
+    /// The level and quarter by the camera's left, the XP by its right, and
+    /// the cheer under it.
+    /// Its children are the ZStack's own (a Group adds no layout), so the
+    /// offsets still count from the screen's corner.
+    private func xpContents(left: CGRect, right: CGRect, cheer: CGRect) -> some View {
+        Group {
+            leftContents
+                .frame(width: left.width, height: left.height, alignment: .leading)
+                .scaleEffect(model.contentsShown ? 1 : 0.7, anchor: .trailing)
+                .offset(x: left.minX, y: left.minY)
+                .opacity(model.contentsShown ? 1 : 0)
+                .blur(radius: model.contentsShown ? 0 : 4)
+            rightContents
+                .frame(width: right.width, height: right.height, alignment: .trailing)
+                .scaleEffect(model.contentsShown ? 1 : 0.7, anchor: .leading)
+                .offset(x: right.minX, y: right.minY)
+                .opacity(model.contentsShown ? 1 : 0)
+                .blur(radius: model.contentsShown ? 0 : 4)
+            cheerContents
+                .frame(width: cheer.width, height: cheer.height, alignment: .center)
+                .scaleEffect(model.contentsShown ? 1 : 0.8, anchor: .top)
+                .offset(x: cheer.minX, y: cheer.minY)
+                .opacity(model.contentsShown ? 1 : 0)
+                .blur(radius: model.contentsShown ? 0 : 4)
+        }
+    }
+
+    /// A tick and the message, under the camera.
+    private var messageContents: some View {
+        HStack(spacing: 7) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundColor(Color(hex: "#34d399"))
+            Text(model.toast.title)
+                .font(AppFont.font(16, 700))
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
     }
 
