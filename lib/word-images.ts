@@ -404,6 +404,15 @@ const WORD_IMAGE_IDS = new Set<number>([
   2549, 2550, 2551,
   // Mythology & Fantasy (topic 37): forest and cave, from the Environment art.
   2447, 2449,
+  // Business & Economics (topic 29): only the words already drawn elsewhere (jobs from Professions and Family, money from Shopping, office tools from Technology); the business concepts wait for their own art.
+  1916, 1924, 1925, 1926, 1927, 1930, 1931, 1936, 1937, 1938, 1942, 1945,
+  1952, 1953, 1960, 1964, 1965, 1967, 1968, 1972, 1973, 1974,
+  // Cultural Integration (topic 40): heritage, equality, justice, human rights and responsibility, from History and Politics.
+  2625, 2633, 2634, 2635, 2665,
+  // Verbs (topic 41): respect, chat, debate, inform, share, edit and record, from Cultural Integration and Media.
+  3085, 3106, 3119, 3132, 3147, 3166, 3193, 3374,
+  // Daily Language (topic 42): get up, the Verbs art.
+  4172,
 ])
 
 // The art is not bundled into the native apps (it would grow the install with
