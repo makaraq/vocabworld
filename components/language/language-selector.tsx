@@ -115,7 +115,7 @@ import { Capacitor } from '@capacitor/core'
 import { getFlagIcon } from '@/utils/flags'
 import { PROGRESS_SYNCED_EVENT } from '@/lib/offline/progress-queue'
 import { hasWordImage } from '@/lib/word-images'
-import { loadWordImage, readStoredWordImage } from '@/lib/offline/word-image-cache'
+import { loadWordImage, primeWordImage } from '@/lib/offline/word-image-cache'
 import { keepQuiet, whenQuiet } from '@/lib/quiet-window'
 import { WordArt } from '@/components/language/word-art'
 import { morphSpring, panelSpring, MORPH_CALM, canMorphFrom, morphPanelOpen, lookMorph, fadeParts, fadeIn, fadeOutFromNow, boxAlong, easingAt, type PanelMorph, type Track } from '@/lib/morph-modal'
@@ -3593,11 +3593,14 @@ export function LanguageSelector() {
       el.style.height = `${r.height}px`
       el.style.boxSizing = 'border-box'
     }
-    // A clone that no lookup (tutorial, this code) can mistake for the page.
+    // A clone that no lookup (this code) can mistake for the page. It keeps
+    // data-tour: the Liquid Glass skin and the themes draw the language
+    // buttons, the page dots and the lesson controls by it, and without it
+    // the copies flashed the plain look (dark fill, white edge) for the
+    // frames they show. The tutorial and the settings button skip the ghost.
     const cloneOf = (el: HTMLElement) => {
       const c = el.cloneNode(true) as HTMLElement
-      for (const n of [c, ...c.querySelectorAll<HTMLElement>('[data-tour],[data-topic-tile],[data-lesson-card],[data-lesson-icon],[data-lesson-title],[id]')]) {
-        n.removeAttribute('data-tour')
+      for (const n of [c, ...c.querySelectorAll<HTMLElement>('[data-topic-tile],[data-lesson-card],[data-lesson-icon],[data-lesson-title],[id]')]) {
         n.removeAttribute('data-topic-tile')
         n.removeAttribute('data-lesson-card')
         n.removeAttribute('data-lesson-icon')
@@ -3645,14 +3648,25 @@ export function LanguageSelector() {
           }
         }
       }
-      ghost.appendChild(c)
-      pageGhosts.push(c)
       // A copy keeps no scroll position (the topic pager is one): note it.
       const all = [el, ...el.querySelectorAll<HTMLElement>('*')]
       const copies = [c, ...c.querySelectorAll<HTMLElement>('*')]
+      const offscreen: HTMLElement[] = []
       all.forEach((n, i) => {
         if (n.scrollLeft || n.scrollTop) scrolls.push([copies[i], n.scrollLeft, n.scrollTop])
+        // The pager holds every section's tiles; only the one in view is
+        // seen. The others go empty (their boxes stay, so the scroll
+        // position still lands on the right one), which spares laying out
+        // and drawing them all again on the frame the lesson comes in.
+        if (n.parentElement?.classList.contains('section-pager')) {
+          const r = n.getBoundingClientRect()
+          const seen = r.right > panelRect.left && r.left < panelRect.right && r.bottom > panelRect.top && r.top < panelRect.bottom
+          if (!seen) offscreen.push(copies[i])
+        }
       })
+      for (const n of offscreen) n.replaceChildren()
+      ghost.appendChild(c)
+      pageGhosts.push(c)
     }
 
     // ── Swap ──
@@ -3684,6 +3698,14 @@ export function LanguageSelector() {
       const a = el.animate(frames, { fill: 'both', ...options })
       animations.push(a)
       return a
+    }
+    // The page left behind clears quickly. Not by fading its copy whole: a
+    // parent whose opacity animates cuts the glass inside it (language
+    // buttons, page dots, lesson controls) off from what's behind, so it
+    // changed tone the moment the fade began. Each part fades on its own
+    // instead (fadeParts, as the pop-ups do).
+    const clearGhosts = () => {
+      animations.push(...fadeOutFromNow(fadeParts(pageGhosts))({ duration: 160, easing: 'ease-out' }))
     }
     // The pop-ups' spring (lib/morph-modal.ts): even steps at 60 fps.
     const SPRING = panelSpring()
@@ -3748,7 +3770,7 @@ export function LanguageSelector() {
           ], { duration: 480, delay: 280, easing: SPRING })
         }
         // The rest of the page left behind clears quickly.
-        for (const g of pageGhosts) run(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out' })
+        clearGhosts()
       } else {
         // Back: the real tile itself shrinks from the card's size into its
         // place, so the box never fades or swaps on landing. The lesson's
@@ -3820,12 +3842,12 @@ export function LanguageSelector() {
         }
         fadeInExcept(incoming, [toParts.box], 60)
         // The rest of the lesson clears quickly.
-        for (const p of pageGhosts) run(p, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out' })
+        clearGhosts()
       }
     } else {
       // Nothing to morph between (playlists, a tile out of view): crossfade.
       fadeInExcept(incoming, [], 60)
-      for (const g of pageGhosts) run(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out' })
+      clearGhosts()
     }
 
     // Done: drop the ghosts and every leftover inline animation.
@@ -3857,9 +3879,10 @@ export function LanguageSelector() {
   }
 
   // A topic's stored words (IndexedDB), read once per open. A touch on its
-  // tile starts the read, and the first card's art with it (warmTopic), so
-  // by the time the tap lands both are usually in hand and the lesson opens
-  // complete instead of filling in while it grows out of the tile.
+  // tile starts the read, and the first card's art with it (warmTopic:
+  // fetched if it isn't stored, and decoded), so by the time the tap lands
+  // both are usually in hand and the lesson opens complete instead of
+  // filling in, and decoding, while it grows out of the tile.
   const storedVocabReadsRef = useRef(new Map<string, Promise<{ json: any } | undefined>>())
   const readStoredVocab = (topicId: number) => {
     const key = vocabKey(topicId, normalizeLangParam(targetLanguage), normalizeLangParam(nativeLanguage))
@@ -3882,7 +3905,7 @@ export function LanguageSelector() {
     const at = (posKey ? readCached<number>(posKey) : null) ?? 0
     words.then((vocab) => {
       const word = vocab?.[at < vocab.length ? at : 0]
-      if (word && !word.isCustomWord && hasWordImage(word.id)) readStoredWordImage(Number(word.id))
+      if (word && !word.isCustomWord && hasWordImage(word.id)) primeWordImage(Number(word.id))
     })
   }
 
@@ -4869,7 +4892,8 @@ export function LanguageSelector() {
     look: null,
   })
   const settingsButton = () => {
-    const button = document.querySelector<HTMLElement>('[data-tour="learning-settings"]')
+    // Not the copy a page change leaves for a moment (morphToPage's ghost).
+    const button = document.querySelector<HTMLElement>('[data-tour="learning-settings"]:not([data-morph-ghost] *)')
     return button?.offsetWidth ? button : null
   }
   const settingsParts = () => {
@@ -5759,7 +5783,7 @@ export function LanguageSelector() {
                       >
                         {/* Custom playlist words carry a dictionary id, not a vocabulary id. */}
                         {word && !word.isCustomWord && hasWordImage(word.id) ? (
-                          <WordArt key={word.id} wordId={Number(word.id)} />
+                          <WordArt key={word.id} wordId={Number(word.id)} wait={!top} />
                         ) : null}
                         <p
                           data-speaking={(top && currentAudioStep === 'training') || undefined}

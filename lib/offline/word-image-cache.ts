@@ -87,6 +87,38 @@ export function readStoredWordImage(wordId: number): Promise<string | null> {
     .catch(() => null)
 }
 
+// Decoded ahead, by the web view itself (an image element, not fetch: on
+// iPhone a fetch's reply is unpacked on the thread drawing the page). A card
+// that then shows the same src draws it at once, instead of fetching and
+// decoding it while its topic is still opening. A few are held, so the
+// decoded pictures aren't let go before their cards come in.
+const primed: HTMLImageElement[] = []
+const PRIMED_MAX = 4
+function prime(src: string): Promise<void> {
+  let img = primed.find((p) => p.src === src || p.getAttribute('src') === src)
+  if (!img) {
+    img = new Image()
+    img.decoding = 'async'
+    img.src = src
+    primed.push(img)
+    if (primed.length > PRIMED_MAX) primed.shift()
+  }
+  return img.decode().catch(() => {})
+}
+
+// A topic's first card's art, readied on a touch of its tile (before the tap
+// that opens it): the stored copy if there is one, else the network one, the
+// src the card will use either way (hooks/use-word-image.ts). Both decoded.
+export function primeWordImage(wordId: number): Promise<void> {
+  const url = getWordImageUrl(wordId)
+  if (!url) return Promise.resolve()
+  return readStoredWordImage(wordId).then((stored) => {
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false
+    const src = stored ?? (online ? url : null)
+    return src ? prime(src) : undefined
+  })
+}
+
 // Drop the object URLs, e.g. after the images store was cleared
 export function forgetWordImages(): void {
   objectUrls.forEach(url => URL.revokeObjectURL(url))

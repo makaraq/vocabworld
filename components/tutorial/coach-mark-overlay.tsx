@@ -37,6 +37,12 @@ const TOOLTIP_HEIGHT_FALLBACK = 200
 const TOOLTIP_GAP = 14
 const VIEWPORT_MARGIN = 16
 
+// The element a step points at: the page's own, never the copy of a page
+// that a topic opening or closing leaves on screen for a moment (the
+// [data-morph-ghost] layer in language-selector.tsx keeps data-tour).
+const target = (selector: string) =>
+  Array.from(document.querySelectorAll<HTMLElement>(selector)).find((el) => !el.closest('[data-morph-ghost]')) ?? null
+
 export function CoachMarkOverlay({ open, steps, onComplete, onSkip }: Props) {
   const { t } = useT()
   const [mounted, setMounted] = useState(false)
@@ -71,7 +77,7 @@ export function CoachMarkOverlay({ open, steps, onComplete, onSkip }: Props) {
   const measure = useCallback(() => {
     if (!step) return
     // No selector: a scene with nothing to point at, shown centred.
-    const el = step.selector ? (document.querySelector(step.selector) as HTMLElement | null) : null
+    const el = step.selector ? target(step.selector) : null
     if (!el) {
       setRect(null)
       setMissing(true)
@@ -86,7 +92,7 @@ export function CoachMarkOverlay({ open, steps, onComplete, onSkip }: Props) {
     if (!open || !mounted) return
     measure()
     const ro = new ResizeObserver(measure)
-    const el = step?.selector ? (document.querySelector(step.selector) as HTMLElement | null) : null
+    const el = step?.selector ? target(step.selector) : null
     if (el) ro.observe(el)
     window.addEventListener('resize', measure)
     window.addEventListener('scroll', measure, true)
