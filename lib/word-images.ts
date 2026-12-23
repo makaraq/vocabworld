@@ -315,7 +315,7 @@ const WORD_IMAGE_IDS = new Set<number>([
   2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049,
   2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060, 2061,
   2062, 2063, 2064, 2065,
-  // Example Sentences (topic 45): every phrase but I agree., I don't agree., I think so., I don't think so. and Take care., which have no picture yet. The shop, food and direction phrases reuse those topics' art.
+  // Example Sentences (topic 45): every phrase. The shop, food and direction phrases reuse those topics' art; I agree., I don't agree., I think so., I don't think so. and Take care. are further down.
   6078, 6079, 6082, 6084, 6086, 6093, 6099, 6100, 6101, 6105, 6106, 6109,
   6110, 6112, 6114, 6115, 6116, 6117, 6118, 6119, 6124, 6125, 6127, 6130,
   6131, 6132, 6134, 6149, 6152, 6153, 6156, 6167, 6172, 6174, 6178, 6179,
@@ -323,7 +323,7 @@ const WORD_IMAGE_IDS = new Set<number>([
   6225, 6228, 6229, 6232, 6237, 6241, 6244, 6245, 6246, 6247, 6248, 6255,
   6257, 6262, 6263, 6264, 6269, 6270, 6271, 6278, 6281, 6287, 6294, 6297,
   6303, 6310, 6311, 6320, 6321, 6322, 6325, 6329, 6336, 6337,
-  // Verbs (topic 41): the verbs drawn in Actions and Work & School, and twelve drawn for their verb meaning (train, store, season, land, park, track, monitor, stream, tie, value, change, document). Verbs whose earlier art is the noun (report, rain, iron…) wait for their own.
+  // Verbs (topic 41): the verbs drawn in Actions and Work & School, and twelve drawn for their verb meaning (train, store, season, land, park, track, monitor, stream, tie, value, change, document). Verbs whose earlier art is the noun (report, rain, iron…) got their own art further down.
   2929, 2930, 2931, 2934, 2935, 2938, 2939, 2940, 2941, 2943, 2944, 2948,
   2949, 2950, 2951, 2954, 2967, 2984, 2988, 2992, 2994, 2995, 2997, 2999,
   3000, 3001, 3002, 3003, 3004, 3007, 3009, 3019, 3024, 3029, 3030, 3036,
@@ -334,10 +334,10 @@ const WORD_IMAGE_IDS = new Set<number>([
   3219, 3230, 3231, 3239, 3240, 3246, 3260, 3261, 3262, 3270, 3277, 3282,
   3283, 3284, 3298, 3318, 3327, 3330, 3331, 3333, 3334, 3335, 3339, 3340,
   3341, 3343, 3355, 3357, 3359, 3360, 3373,
-  // Daily Language (topic 42): only the phrases already drawn elsewhere (thank you, feel happy, go shopping…).
+  // Daily Language (topic 42): first the phrases already drawn elsewhere (thank you, feel happy, go shopping…).
   4220, 4267, 4268, 4269, 4536, 4603, 4686, 4687, 4688, 4694, 4729, 4735,
   4739, 4743, 4745, 4853, 4905, 4909, 4930, 4949, 4950,
-  // Essential Words (topic 43): only the counting words drawn in Numbers (one, many, all…) and no. "may" is the verb here, not the month, so it has none; the rest are meant to stay text-only.
+  // Essential Words (topic 43): first the counting words drawn in Numbers (one, many, all…) and no. "may" is the verb here, not the month; it is drawn further down with the other grammar words.
   5749, 5752, 5758, 5762, 5764, 5766, 5770, 6061,
   // Mythology & Fantasy (topic 37): every word but staff, forest and cave. tradition, ritual and ancient are the History art, temple the Places art, mountain the Travel art.
   2383, 2384, 2385, 2386, 2387, 2388, 2389, 2390, 2391, 2392, 2393, 2394,
@@ -404,7 +404,7 @@ const WORD_IMAGE_IDS = new Set<number>([
   2549, 2550, 2551,
   // Mythology & Fantasy (topic 37): forest and cave, from the Environment art.
   2447, 2449,
-  // Business & Economics (topic 29): only the words already drawn elsewhere (jobs from Professions and Family, money from Shopping, office tools from Technology); the business concepts wait for their own art.
+  // Business & Economics (topic 29): first the words already drawn elsewhere (jobs from Professions and Family, money from Shopping, office tools from Technology); the business concepts are further down.
   1916, 1924, 1925, 1926, 1927, 1930, 1931, 1936, 1937, 1938, 1942, 1945,
   1952, 1953, 1960, 1964, 1965, 1967, 1968, 1972, 1973, 1974,
   // Cultural Integration (topic 40): heritage, equality, justice, human rights and responsibility, from History and Politics.
@@ -413,6 +413,96 @@ const WORD_IMAGE_IDS = new Set<number>([
   3085, 3106, 3119, 3132, 3147, 3166, 3193, 3374,
   // Daily Language (topic 42): get up, the Verbs art.
   4172,
+  // Business & Economics (topic 29): the rest of the business words, drawn for this topic (staff here is the employees, not the wizard's staff).
+  1908, 1913, 1914, 1915, 1917, 1921, 1922, 1923, 1928, 1929, 1934, 1935,
+  1939, 1943, 1944, 1946, 1948, 1955, 1956, 1958, 1959, 1961, 1962, 1963,
+  1966, 1969, 1970, 1971, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982,
+  // Cultural Integration (topic 40): the rest of the topic, drawn for it.
+  2613, 2614, 2615, 2618, 2619, 2620, 2622, 2623, 2624, 2628, 2632, 2637,
+  2640, 2641, 2643, 2644, 2645, 2649, 2651, 2652, 2655, 2657, 2658, 2663,
+  2664, 2668, 2670, 2671,
+  // Verbs (topic 41): the remaining verbs, each drawn for its verb meaning (rain, iron, report, scroll…); budget and trust use the Business and Cultural Integration art.
+  3006, 3008, 3011, 3014, 3015, 3016, 3017, 3018, 3021, 3023, 3025, 3046,
+  3054, 3055, 3065, 3070, 3073, 3075, 3089, 3110, 3114, 3116, 3138, 3140,
+  3142, 3143, 3144, 3145, 3148, 3150, 3151, 3152, 3155, 3156, 3157, 3158,
+  3176, 3180, 3187, 3191, 3192, 3194, 3198, 3203, 3204, 3207, 3208, 3210,
+  3213, 3217, 3218, 3220, 3221, 3223, 3226, 3227, 3228, 3229, 3232, 3234,
+  3235, 3236, 3238, 3244, 3249, 3252, 3255, 3256, 3257, 3258, 3259, 3264,
+  3265, 3266, 3267, 3268, 3271, 3272, 3273, 3275, 3278, 3279, 3280, 3281,
+  3286, 3287, 3288, 3289, 3290, 3291, 3292, 3293, 3301, 3302, 3303, 3306,
+  3307, 3308, 3310, 3311, 3312, 3313, 3314, 3315, 3316, 3317, 3319, 3321,
+  3322, 3323, 3324, 3325, 3326, 3328, 3329, 3332, 3346, 3349, 3350, 3351,
+  3352, 3358, 3361, 3362, 3364, 3365, 3368, 3369, 3371, 3372, 3375,
+  // Daily Language (topic 42): the everyday phrases worth a picture; I agree., I think so., Take care., log in and log out share their art with Example Sentences and Verbs.
+  4175, 4176, 4177, 4179, 4180, 4182, 4183, 4186, 4187, 4188, 4189, 4190,
+  4191, 4192, 4193, 4194, 4195, 4196, 4197, 4198, 4199, 4200, 4201, 4202,
+  4203, 4204, 4208, 4209, 4210, 4212, 4215, 4216, 4217, 4218, 4221, 4222,
+  4224, 4226, 4232, 4233, 4234, 4235, 4236, 4238, 4239, 4240, 4241, 4243,
+  4250, 4251, 4252, 4253, 4254, 4260, 4261, 4264, 4266, 4270, 4286, 4288,
+  4289, 4300, 4301, 4304, 4346, 4349, 4459, 4469, 4494, 4517, 4519, 4520,
+  4524, 4526, 4527, 4528, 4541, 4550, 4552, 4553, 4564, 4569, 4578, 4582,
+  4583, 4593, 4620, 4622, 4624, 4625, 4626, 4627, 4628, 4629, 4631, 4635,
+  4639, 4644, 4656, 4657, 4660, 4669, 4698, 4707, 4709, 4719, 4720, 4724,
+  4725, 4727, 4732, 4740, 4744, 4754, 4766, 4768, 4775, 4793, 4795, 4796,
+  4797, 4800, 4802, 4805, 4811, 4812, 4815, 4816, 4824, 4826, 4832, 4833,
+  4834, 4835, 4837, 4841, 4842, 4843, 4844, 4845, 4846, 4850, 4852, 4855,
+  4856, 4858, 4864, 4865, 4866, 4867, 4868, 4872, 4873, 4874, 4876, 4877,
+  4878, 4879, 4880, 4886, 4887, 4888, 4891, 4892, 4893, 4895, 4897, 4901,
+  4902, 4903, 4904, 4907, 4910, 4911, 4913, 4916, 4917, 4919, 4920, 4921,
+  4923, 4925, 4927, 4932, 4934, 4935, 4936, 4937, 4938, 4940, 4943, 4944,
+  4945, 4948, 4959, 4963, 4964,
+  // Example Sentences (topic 45): I agree., I don't agree., I think so., I don't think so. and Take care.
+  6144, 6164, 6226, 6314, 6317,
+  // Environment (topic 28): land, drawn as a plot of land (not a plane landing).
+  1830,
+  // Mythology & Fantasy (topic 37): staff, a wizard's staff.
+  2439,
+  // Formal Language (topic 39): globalization, the Cultural Integration art.
+  2602,
+  // Business & Economics (topic 29): the business concepts (enterprise, economy, revenue, liability…), drawn for this topic; business is the Common Collocations art.
+  1909, 1910, 1911, 1912, 1918, 1919, 1920, 1932, 1933, 1940, 1941, 1947,
+  1949, 1950, 1951, 1954, 1957,
+  // Cultural Integration (topic 40): the ideas (identity, diversity, integrity, transparency…), drawn for this topic; honesty and loyalty use the Personality art, renewable energy the Environment art.
+  2616, 2617, 2626, 2627, 2629, 2630, 2631, 2636, 2638, 2639, 2642, 2646,
+  2647, 2648, 2650, 2653, 2654, 2659, 2661, 2662, 2666, 2667, 2669, 2672,
+  2673,
+  // Environment (topic 28): climate change, the Cultural Integration art.
+  1885,
+  // Verbs (topic 41): the feeling and thinking verbs (expect, prefer, regret, suspect…), drawn for this topic; love, hope, confuse and the other feelings use the Emotions art, invest the Business art.
+  2981, 3027, 3047, 3056, 3059, 3060, 3068, 3069, 3072, 3074, 3076, 3079,
+  3083, 3087, 3088, 3093, 3094, 3095, 3096, 3097, 3098, 3102, 3134, 3136,
+  3153, 3154, 3159, 3161, 3175, 3197, 3200, 3222, 3225, 3242, 3263, 3269,
+  3276, 3305, 3309, 3320, 3338, 3345, 3354, 3366, 3367, 3376, 3377,
+  // Formal Language (topic 39): the formal adjectives, the -ization nouns and the speech openers ("I would like to clarify"…), each drawn for its meaning. Linking words such as furthermore and whereby stay text-only.
+  2553, 2557, 2563, 2564, 2565, 2579, 2580, 2581, 2582, 2583, 2584, 2585,
+  2586, 2587, 2588, 2589, 2590, 2591, 2592, 2593, 2594, 2595, 2596, 2597,
+  2598, 2600, 2601, 2603, 2605, 2606, 2607, 2608, 2609, 2611, 2612,
+  // Essential Words (topic 43): the small grammar words, each family drawn one fixed way: the cast with one person in colour for I/you/he/she, a pointing hand and apples for this/that/these/those, the orange ball and green box for in/on/by. The be forms (is, was, been…) and "her" as a possessive (5706) stay text-only.
+  5689, 5690, 5691, 5692, 5693, 5694, 5695, 5696, 5697, 5698, 5699, 5700,
+  5701, 5702, 5703, 5704, 5705, 5707, 5708, 5709, 5712, 5716, 5719, 5721,
+  5722, 5724, 5725, 5726, 5727, 5728, 5730, 5731, 5732, 5733, 5737, 5739,
+  5740, 5745, 5747, 5748, 5750, 5753, 5754, 5755, 5756, 5757, 5759, 5761,
+  5763, 5765, 5767, 5768, 5772, 5773, 5774, 5775, 5776, 5785, 5788, 5791,
+  5793, 5794, 5796, 5797, 5798, 5799, 6062, 6063, 6064, 6065, 6066, 6067,
+  6069, 6070, 6071, 6072, 6073, 6074, 6075, 6076,
+  // Daily Language (topic 42): the rest of the phrases worth a picture; "feel …" uses the Emotions art, and phrases that mean an earlier word (hungry, hotel room, take a bus…) use that word's art. Fillers and phrases that repeat one already drawn stay text-only.
+  4181, 4184, 4185, 4205, 4206, 4207, 4211, 4213, 4214, 4219, 4225, 4227,
+  4228, 4229, 4230, 4244, 4245, 4246, 4248, 4255, 4257, 4258, 4262, 4265,
+  4273, 4274, 4277, 4282, 4285, 4292, 4294, 4296, 4299, 4305, 4306, 4307,
+  4318, 4319, 4321, 4324, 4325, 4328, 4336, 4338, 4340, 4353, 4362, 4373,
+  4379, 4384, 4401, 4402, 4407, 4408, 4409, 4410, 4412, 4413, 4422, 4423,
+  4439, 4440, 4443, 4471, 4472, 4474, 4484, 4489, 4497, 4502, 4505, 4512,
+  4513, 4522, 4523, 4529, 4534, 4535, 4538, 4539, 4540, 4542, 4543, 4548,
+  4549, 4551, 4568, 4571, 4579, 4581, 4586, 4595, 4598, 4602, 4604, 4605,
+  4606, 4608, 4617, 4618, 4621, 4630, 4632, 4633, 4636, 4643, 4652, 4653,
+  4655, 4663, 4664, 4673, 4674, 4679, 4681, 4685, 4689, 4690, 4691, 4692,
+  4693, 4695, 4696, 4697, 4699, 4701, 4702, 4703, 4704, 4705, 4706, 4708,
+  4710, 4711, 4712, 4713, 4714, 4715, 4716, 4717, 4718, 4721, 4722, 4723,
+  4726, 4734, 4742, 4749, 4755, 4759, 4760, 4767, 4778, 4779, 4792, 4794,
+  4799, 4807, 4808, 4809, 4810, 4817, 4822, 4823, 4825, 4828, 4831, 4840,
+  4847, 4848, 4851, 4859, 4860, 4861, 4870, 4871, 4875, 4881, 4883, 4885,
+  4889, 4890, 4898, 4899, 4900, 4906, 4908, 4912, 4914, 4915, 4918, 4922,
+  4924, 4928, 4929, 4931, 4933, 4941, 4946, 4947, 4951, 4955, 4960, 4965,
 ])
 
 // The art is not bundled into the native apps (it would grow the install with
